@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo/crate-pro-logo.svg" alt="Crate Pro logo" width="128" height="128"></p>
+
 # Crate Pro
 
 [![Build Windows Portable Release](https://github.com/aarush-ships/crate-pro/actions/workflows/build-windows.yml/badge.svg)](https://github.com/aarush-ships/crate-pro/actions/workflows/build-windows.yml)

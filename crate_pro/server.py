@@ -193,6 +193,12 @@ def create_server(
             if path == "/manifest.json":
                 self._send_bytes((WEB_DIR / "manifest.json").read_bytes(), "application/manifest+json; charset=utf-8")
                 return
+            if path in ("/logo.svg", "/favicon.ico"):
+                self._send_bytes((WEB_DIR / "logo.svg").read_bytes(), "image/svg+xml")
+                return
+            if path in ("/icon-192.png", "/icon-512.png"):
+                self._send_bytes((WEB_DIR / path.lstrip("/")).read_bytes(), "image/png")
+                return
             if path == "/app.js":
                 self._send_bytes((WEB_DIR / "app.js").read_bytes(), "application/javascript; charset=utf-8")
                 return

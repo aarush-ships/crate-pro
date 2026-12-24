@@ -55,15 +55,8 @@ body {
 .brand-mark {
   width: 36px;
   height: 36px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0.04em;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-title {

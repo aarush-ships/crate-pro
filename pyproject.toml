@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crate-pro"
-version = "1.1.0"
+version = "1.1.1"
 description = "Hybrid local-first PC File X-Ray, visual comparator, unused-file cleaner, and BYOK smart renamer engineered for 4 GB RAM Windows laptops."
 readme = "README.md"
 license = { text = "MIT" }

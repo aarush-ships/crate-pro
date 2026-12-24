@@ -34,6 +34,7 @@ jobs:
         run: |
           pyinstaller --noconfirm --onedir --noupx `
             --name CratePro `
+            --icon assets/logo/crate-pro.ico `
             --add-data "crate_pro/web;crate_pro/web" `
             --collect-all pypdfium2 `
             --hidden-import win32com.shell.shell `
