@@ -1,5 +1,9 @@
 # Crate Pro
 
+[![Build Windows Portable Release](https://github.com/aarush-ships/crate-pro/actions/workflows/build-windows.yml/badge.svg)](https://github.com/aarush-ships/crate-pro/actions/workflows/build-windows.yml)
+[![Latest release](https://img.shields.io/github/v/release/aarush-ships/crate-pro)](https://github.com/aarush-ships/crate-pro/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Hybrid Local-First PC File X-Ray, Visual Comparator, Unused-File Cleaner & BYOK Smart Renamer** — engineered to run smoothly under **150 MB RAM** on 4 GB RAM Windows laptops.
 
 ## Why Crate Pro?
@@ -17,7 +21,13 @@ Heavy local VLMs (2B–7B) OOM or thrash Windows swap on 4 GB RAM machines, whil
    - **OneDrive & NTFS Guards:** Skips cloud-only placeholders (`FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS`), reparse points/junctions, and protected OS/dev trees (`.git`, `node_modules`, `.venv`, `Windows`, `AppData`).
    - **Hardened `127.0.0.1` Workbench:** Enforces strict `Host` header allowlisting (`421` against DNS rebinding), per-session CSPRNG `X-Crate-Token` + `Origin` checks (`403` against CSRF), zero `innerHTML` DOM XSS sinks, and strict OWASP `LLM01:2026` JSON schema validation.
 
-## Quick Start
+## Download (Windows)
+
+1. Grab `CratePro-win64-portable.zip` from the [latest release](https://github.com/aarush-ships/crate-pro/releases/latest).
+2. Verify it (PowerShell): `(Get-FileHash .\CratePro-win64-portable.zip -Algorithm SHA256).Hash` should match the attached `.sha256` file.
+3. Unzip anywhere and run `CratePro.exe serve --path "$env:USERPROFILE\Downloads"`.
+
+## Quick Start (from source)
 
 ```bash
 pip install -e .
@@ -32,7 +42,7 @@ crate-pro scan "C:\Users\You\Downloads"
 
 ## Windows Portable Build
 
-GitHub Actions (`.github/workflows/build-windows.yml`) automatically runs the full functional & red-team security test suite and builds a `--onedir --noupx` portable Windows ZIP (`CratePro-win64-portable.zip`) with a SHA-256 checksum.
+GitHub Actions (`.github/workflows/build-windows.yml`) automatically runs the full functional & red-team security test suite and builds a `--onedir --noupx` portable Windows ZIP (`CratePro-win64-portable.zip`) with a SHA-256 checksum. Pushing a `v*` tag also attaches both files to the matching GitHub Release.
 
 > **Windows SmartScreen Note:** Unsigned open-source Windows binaries may show a SmartScreen warning on first launch. Verify the release `.sha256` checksum or build directly from source via GitHub Actions.
 

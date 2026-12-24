@@ -6,6 +6,9 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   test-and-build-windows:
     runs-on: windows-latest
@@ -37,6 +40,12 @@ jobs:
             --hidden-import win32com.shell.shellcon `
             crate_pro/cli.py
 
+      - name: Smoke-test the built executable
+        shell: pwsh
+        run: |
+          & dist/CratePro/CratePro.exe --help
+          if ($LASTEXITCODE -ne 0) { throw "CratePro.exe failed to start (exit $LASTEXITCODE)" }
+
       - name: Package portable ZIP and SHA-256 checksum
         shell: pwsh
         run: |
@@ -53,3 +62,17 @@ jobs:
           path: |
             CratePro-win64-portable.zip
             CratePro-win64-portable.zip.sha256
+
+      - name: Attach portable ZIP to GitHub Release (version tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --verify-tag --title "Crate Pro $env:TAG" --generate-notes
+          }
+          gh release upload $env:TAG CratePro-win64-portable.zip CratePro-win64-portable.zip.sha256 --clobber
