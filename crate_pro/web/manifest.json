@@ -1,0 +1,9 @@
+{
+  "name": "Crate Pro",
+  "short_name": "Crate Pro",
+  "description": "Hybrid File X-Ray, Visual Comparator & BYOK Smart Renamer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#1b4d3e"
+}

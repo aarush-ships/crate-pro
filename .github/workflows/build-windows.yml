@@ -74,5 +74,6 @@ jobs:
           gh release view $env:TAG *> $null
           if ($LASTEXITCODE -ne 0) {
             gh release create $env:TAG --verify-tag --title "Crate Pro $env:TAG" --generate-notes
+            $global:LASTEXITCODE = 0  # another workflow may have created it first
           }
           gh release upload $env:TAG CratePro-win64-portable.zip CratePro-win64-portable.zip.sha256 --clobber

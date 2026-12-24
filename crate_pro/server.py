@@ -190,6 +190,9 @@ def create_server(
             if path == "/styles.css":
                 self._send_bytes((WEB_DIR / "styles.css").read_bytes(), "text/css; charset=utf-8")
                 return
+            if path == "/manifest.json":
+                self._send_bytes((WEB_DIR / "manifest.json").read_bytes(), "application/manifest+json; charset=utf-8")
+                return
             if path == "/app.js":
                 self._send_bytes((WEB_DIR / "app.js").read_bytes(), "application/javascript; charset=utf-8")
                 return

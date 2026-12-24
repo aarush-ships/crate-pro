@@ -21,11 +21,13 @@ Heavy local VLMs (2B–7B) OOM or thrash Windows swap on 4 GB RAM machines, whil
    - **OneDrive & NTFS Guards:** Skips cloud-only placeholders (`FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS`), reparse points/junctions, and protected OS/dev trees (`.git`, `node_modules`, `.venv`, `Windows`, `AppData`).
    - **Hardened `127.0.0.1` Workbench:** Enforces strict `Host` header allowlisting (`421` against DNS rebinding), per-session CSPRNG `X-Crate-Token` + `Origin` checks (`403` against CSRF), zero `innerHTML` DOM XSS sinks, and strict OWASP `LLM01:2026` JSON schema validation.
 
-## Download (Windows)
+## Download
 
 1. Grab `CratePro-win64-portable.zip` from the [latest release](https://github.com/aarush-ships/crate-pro/releases/latest).
 2. Verify it (PowerShell): `(Get-FileHash .\CratePro-win64-portable.zip -Algorithm SHA256).Hash` should match the attached `.sha256` file.
 3. Unzip anywhere and run `CratePro.exe serve --path "$env:USERPROFILE\Downloads"`.
+
+Android: the debug APK (`CratePro-android-debug.apk`) is attached to the [latest release](https://github.com/aarush-ships/crate-pro/releases/latest) for sideloading.
 
 ## Quick Start (from source)
 
@@ -49,3 +51,13 @@ GitHub Actions (`.github/workflows/build-windows.yml`) automatically runs the fu
 ## License
 
 MIT License — see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+
+## Android & Mobile Support
+
+Crate Pro ships with two mobile-ready paths:
+
+1. **Native Android App (`android/` — Kotlin + Jetpack Compose):**
+   - Uses Android's built-in `PdfRenderer` for PDF page-1 thumbnails, native `BitmapFactory` 64-bit `dHash` + 3×3 Laplacian sharpness ranking, Storage Access Framework (`OpenDocumentTree`), and **Android Keystore (`EncryptedSharedPreferences`)** for BYOK keys (Gemini `3.1-flash-lite`, Groq, OpenRouter, or local `127.0.0.1` Local AI Studio).
+   - Built automatically via `.github/workflows/build-android.yml` (`CratePro-android-debug.apk` + `.sha256`).
+2. **Termux + `Termux:Widget` (`mobile/termux/`):**
+   - Run `bash mobile/termux/install-termux.sh` on Android Termux for a zero-Rust-compile setup and one-tap home screen launcher (`CratePro.sh`) opening the responsive PWA workbench.
