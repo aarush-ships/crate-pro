@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="crate-token" content="__CRATE_TOKEN__">
+  <title>Crate Pro — Hybrid File X-Ray &amp; Smart Renamer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">CP</div>
+        <div>
+          <div class="brand-title">Crate Pro</div>
+          <div class="brand-sub">Hybrid PC Workbench</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Workspace views">
+        <button class="nav-btn active" data-view="xray">File X-Ray Explorer</button>
+        <button class="nav-btn" data-view="compare">Side-by-Side Compare <span id="badge-compare" class="pill">0</span></button>
+        <button class="nav-btn" data-view="cleanup">Unused &amp; Smart Rename <span id="badge-unused" class="pill">0</span></button>
+        <button class="nav-btn" data-view="history">Activity &amp; 1-Click Undo</button>
+      </nav>
+
+      <div class="rail-section">
+        <div class="rail-label">Quick Folders</div>
+        <div id="preset-list" class="preset-list"></div>
+      </div>
+
+      <div class="rail-footer">
+        <div class="status-row">
+          <span>AI Engine</span>
+          <span id="provider-status" class="mono">Offline</span>
+        </div>
+        <div class="status-row">
+          <span>Sensitive Shield</span>
+          <span id="shield-status" class="mono">Active</span>
+        </div>
+        <button id="btn-open-vault" class="btn btn-secondary full-width">BYOK API Vault &amp; Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <form id="scan-form" class="scan-form">
+          <input id="input-folder" type="text" placeholder="Enter folder path (e.g. C:\Users\You\Downloads)" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Scan &amp; X-Ray</button>
+        </form>
+        <div class="metrics" id="metrics-bar">
+          <div class="metric"><span class="metric-val" id="m-files">0</span><span class="metric-lbl">Files</span></div>
+          <div class="metric"><span class="metric-val" id="m-groups">0</span><span class="metric-lbl">Compare Groups</span></div>
+          <div class="metric"><span class="metric-val" id="m-unused">0</span><span class="metric-lbl">Unused Clutter</span></div>
+          <div class="metric"><span class="metric-val" id="m-reclaim">0 B</span><span class="metric-lbl">Reclaimable</span></div>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <section id="view-xray" class="view active">
+        <div class="toolbar">
+          <input id="filter-search" type="search" placeholder="Filter by name, summary, or file type...">
+          <select id="filter-kind">
+            <option value="all">All file types</option>
+            <option value="image">Images</option>
+            <option value="pdf">PDFs</option>
+            <option value="document">Documents</option>
+            <option value="code">Code</option>
+            <option value="archive">Archives</option>
+            <option value="installer">Installers</option>
+          </select>
+        </div>
+        <div id="xray-grid" class="xray-grid"></div>
+      </section>
+
+      <section id="view-compare" class="view">
+        <div id="compare-groups" class="stack"></div>
+      </section>
+
+      <section id="view-cleanup" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Unused Files &amp; Smart Rename Queue</h2>
+            <p class="muted">Review flagged clutter and plain-English rename suggestions. Nothing is deleted or renamed without your click.</p>
+          </div>
+        </div>
+        <div id="cleanup-list" class="stack"></div>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="section-head">
+          <div>
+            <h2>Activity Log &amp; 1-Click Undo</h2>
+            <p class="muted">Every rename, sort, and quarantine move is journaled in SQLite for safe rollback.</p>
+          </div>
+          <button id="btn-refresh-history" class="btn btn-secondary">Refresh</button>
+        </div>
+        <div id="history-list" class="stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-vault" class="modal hidden" role="dialog" aria-modal="true" aria-label="BYOK API Vault and Settings">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>BYOK API Vault &amp; Privacy</h2>
+        <button id="btn-close-vault" class="btn btn-ghost">Close</button>
+      </div>
+      <p class="muted">API keys are encrypted locally using Windows DPAPI (user-scoped). Native text is extracted locally first to save 15-25x tokens.</p>
+
+      <form id="vault-form" class="form-stack">
+        <label>
+          <span>Active Provider</span>
+          <select id="sel-provider">
+            <option value="gemini">Google Gemini API (Default — 3.1 Flash-Lite)</option>
+            <option value="groq">Groq Cloud (Fast + ZDR)</option>
+            <option value="openrouter">OpenRouter (Unified + ZDR)</option>
+            <option value="openai_compat">Local Ollama / llama-server (100% Offline)</option>
+          </select>
+        </label>
+        <label>
+          <span>Model ID</span>
+          <input id="inp-model" type="text" value="gemini-3.1-flash-lite">
+        </label>
+        <label>
+          <span>API Key (stored encrypted; leave blank to keep existing)</span>
+          <input id="inp-apikey" type="password" placeholder="Paste your BYOK API key..." autocomplete="off">
+        </label>
+        <label class="check-row">
+          <input id="chk-shield" type="checkbox" checked>
+          <span>Enable Sensitive Docs Shield (blocks cloud upload for IDs, tax, bank, medical filenames)</span>
+        </label>
+        <div id="vault-status-box" class="status-box"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Settings &amp; Encrypt Key</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
