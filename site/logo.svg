@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Crate Pro</title>
+  <rect width="512" height="512" rx="112" fill="#1b4d3e"/>
+  <!-- file sheets rising out of the crate -->
+  <path d="M168 120h104l40 40v120H168z" fill="#e6f0ec"/>
+  <path d="M272 120v40h40" fill="#b8d3c8"/>
+  <path d="M228 152h88l34 34v94H228z" fill="#f7f7f5" stroke="#1b4d3e" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M316 152v34h34" fill="none" stroke="#1b4d3e" stroke-width="10" stroke-linejoin="round"/>
+  <!-- crate body -->
+  <rect x="112" y="244" width="288" height="168" rx="22" fill="#f7f7f5"/>
+  <rect x="144" y="300" width="224" height="18" rx="9" fill="#1b4d3e"/>
+  <rect x="144" y="350" width="224" height="18" rx="9" fill="#1b4d3e"/>
+  <!-- amber X-ray scan line -->
+  <rect x="80" y="226" width="352" height="20" rx="10" fill="#f59e0b"/>
+</svg>
